@@ -1,0 +1,1464 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidang Datar — Belajar Keliling & Luas (SMP)</title>
+<meta name="description" content="Materi bidang datar untuk SMP: pengertian, keliling, luas, rangkuman rumus, dan latihan soal level 1–3 dengan pembahasan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Bidang Datar — materi & latihan SMP */
+
+:root {
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --ink: #172a3a;
+  --muted: #5d6b7a;
+  --line: #e6dfd2;
+  --teal: #128a7d;
+  --teal-soft: #e2f4f0;
+  --amber: #d97b26;
+  --amber-soft: #fdf0e2;
+  --violet: #6a5acd;
+  --violet-soft: #eeecfb;
+  --good: #1d7a4c;
+  --good-soft: #e3f5ea;
+  --bad: #b4372f;
+  --bad-soft: #fbe8e6;
+  --radius: 18px;
+  --shadow: 0 18px 40px -24px rgba(23, 42, 58, 0.35);
+  --font-head: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px;
+}
+.skip:focus { left: 16px; top: 12px; }
+
+/* Header */
+.site-head {
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.head-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--font-head); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+.brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; flex: none;
+  background: conic-gradient(from 45deg, var(--teal), var(--amber), var(--violet), var(--teal));
+}
+
+.nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav a {
+  padding: 8px 12px; border-radius: 999px; text-decoration: none;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  transition: background 160ms ease, color 160ms ease;
+}
+.nav a:hover { background: var(--surface); color: var(--ink); }
+
+/* Menu aktif: hitam penuh */
+.nav a.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.nav a.is-active:hover { background: var(--ink); color: var(--paper); }
+
+/* CTA dibuat teal supaya warna hitam hanya menandai menu yang sedang terpilih */
+.nav .nav-cta { background: var(--teal); color: #fff; }
+.nav .nav-cta:hover { background: #0d6f65; color: #fff; }
+.nav .nav-cta.is-active { background: var(--ink); color: var(--paper); }
+.nav .nav-cta.is-active:hover { background: var(--ink); color: var(--paper); }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 6vw, 72px) clamp(24px, 4vw, 48px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero-copy { display: grid; gap: 18px; justify-items: start; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+.hero h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
+.lede { font-size: 17px; color: var(--muted); max-width: 58ch; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-facts { display: flex; gap: 24px; list-style: none; padding: 14px 0 0; margin: 0; border-top: 1px solid var(--line); width: 100%; color: var(--muted); font-size: 14px; }
+.hero-facts strong { color: var(--ink); font-family: var(--font-head); font-size: 18px; }
+
+.hero-art svg { width: 100%; height: auto; }
+.art-shape { stroke: var(--ink); stroke-width: 2.2; }
+.art-1 { fill: var(--amber-soft); }
+.art-2 { fill: var(--teal-soft); }
+.art-3 { fill: var(--violet-soft); }
+.art-4 { fill: var(--surface); }
+.art-line { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--ink);
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-head); font-size: 14.5px; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn:hover { transform: translateY(-1px); background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn:active { transform: scale(0.98); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Sections & blocks */
+.section { padding-block: clamp(28px, 4vw, 56px); }
+.block { padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.block:first-child { border-top: 0; }
+.block-head { display: grid; gap: 6px; margin-bottom: 20px; }
+.block-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+.block-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 3.5vw, 48px); }
+
+.definition {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px; font-size: 16.5px; box-shadow: var(--shadow);
+}
+.definition mark { background: var(--teal-soft); color: var(--teal); padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+
+.sub { font-size: 16px; font-weight: 700; margin-top: 24px; margin-bottom: 10px; }
+
+.checklist { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.checklist li { position: relative; padding-left: 26px; color: var(--muted); }
+.checklist li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--teal-soft); box-shadow: inset 0 0 0 2px var(--teal);
+}
+.check-warn li::before { background: var(--bad-soft); box-shadow: inset 0 0 0 2px var(--bad); }
+.check-tip li::before { background: var(--amber-soft); box-shadow: inset 0 0 0 2px var(--amber); }
+
+.callout {
+  margin-top: 18px; padding: 14px 18px; border-left: 4px solid var(--amber);
+  background: var(--amber-soft); border-radius: 0 12px 12px 0; font-size: 15px; color: #6b4a1f;
+}
+
+.shape-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shape-card {
+  margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 10px 10px; display: grid; justify-items: center; gap: 6px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.shape-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.shape-card svg { width: 100%; max-width: 110px; height: auto; }
+.shape-card .s { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 2.2; stroke-linejoin: round; }
+.shape-card figcaption { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* Jumlah kartu ganjil: kartu terakhir dibuat selebar baris agar tidak menggantung */
+.shape-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.shape-card:last-child:nth-child(odd) svg { max-width: 150px; }
+
+/* Formulas */
+.formula-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.formula-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 4px; align-content: start; }
+.formula-card h3 { font-size: 14px; font-weight: 700; color: var(--muted); }
+.formula { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.note { font-size: 12.5px; color: var(--muted); }
+
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.96em; background: var(--teal-soft); color: #0f5d55; padding: 1px 6px; border-radius: 6px; }
+
+.example { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.example .sub { margin-top: 0; }
+.steps { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 6px; color: var(--muted); }
+.answer { margin-top: 12px; font-size: 16px; }
+.answer strong { color: var(--good); }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.formula-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+.formula-table th, .formula-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.formula-table th { font-family: var(--font-head); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: #fbfaf6; }
+.formula-table tr:last-child td { border-bottom: 0; }
+.formula-table .mono { background: transparent; color: var(--ink); font-weight: 600; padding: 0; }
+
+/* Penerapan sehari-hari */
+.apply-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+
+.apply-card {
+  margin: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.apply-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.apply-card__media { position: relative; min-height: 100%; background: #efe9dd; }
+.apply-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.apply-card__badge {
+  position: absolute; left: 10px; top: 10px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-head); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px;
+}
+
+.apply-card__body { padding: 14px 16px 16px; display: grid; gap: 8px; align-content: start; }
+.apply-card__body h3 { font-size: 15.5px; }
+
+.apply-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.apply-list strong { color: var(--ink); }
+
+.apply-use { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; }
+.apply-use span { font-family: var(--font-head); font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+.callout-two { display: grid; gap: 8px; border-left-color: var(--teal); background: var(--teal-soft); color: #0f5d55; }
+.callout-two p { margin: 0; font-size: 14.5px; }
+
+.credit { margin-top: 14px; font-size: 12px; color: #8b97a3; }
+.credit a { color: var(--teal); }
+
+.mistakes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+.mistakes .sub { margin-top: 0; }
+
+/* Practice */
+.practice { background: linear-gradient(180deg, transparent, #f3eee2); border-top: 1px solid var(--line); }
+.practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-bottom: 22px; }
+.practice-head h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; margin-top: 6px; }
+.practice-head .lede { margin-top: 8px; font-size: 15.5px; }
+
+.level-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.level-tab {
+  display: grid; gap: 2px; padding: 10px 16px; border-radius: 14px; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--line);
+  font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--ink);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.level-tab span { font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.level-tab:hover { transform: translateY(-2px); border-color: var(--ink); }
+.level-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.level-tab[aria-selected="true"] span { color: #c8d2dc; }
+
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 2.4vw, 28px); box-shadow: var(--shadow); }
+.quiz-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.quiz-meta { display: grid; gap: 2px; }
+.quiz-level { font-family: var(--font-head); font-size: 14px; font-weight: 800; }
+.quiz-progress-text { font-size: 12.5px; color: var(--muted); }
+.progress { flex: 1; min-width: 140px; height: 8px; background: #efe9dd; border-radius: 999px; overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0%; background: var(--teal); border-radius: 999px; transition: width 300ms ease; }
+.quiz-score { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.quiz-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 32px); align-items: start; }
+.quiz-figure { background: #fbfaf6; border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; place-items: center; min-height: 190px; }
+.quiz-figure svg { width: 100%; max-width: 280px; height: auto; }
+.quiz-figure .figure-label { font-family: var(--font-body); font-size: 12px; fill: var(--muted); }
+.quiz-figure .figure-dim { font-family: var(--font-head); font-size: 12px; font-weight: 700; fill: var(--ink); }
+.quiz-figure .shape { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; }
+.quiz-figure .shape-2 { fill: var(--amber-soft); stroke: var(--amber); }
+.quiz-figure .line { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+
+.quiz-body { display: grid; gap: 14px; }
+.quiz-prompt { font-size: 17px; line-height: 1.55; font-weight: 500; }
+
+.answer-form { display: grid; gap: 6px; }
+.answer-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.answer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#answer {
+  width: 150px; padding: 12px 14px; font-size: 16px; font-family: var(--font-head); font-weight: 700;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fbfaf6; color: var(--ink);
+}
+#answer:focus { outline: 2px solid var(--teal); outline-offset: 2px; }
+.unit { font-family: var(--font-head); font-weight: 700; color: var(--muted); }
+.answer-help { font-size: 12.5px; color: var(--muted); }
+
+.feedback { border-radius: 14px; padding: 14px 16px; font-size: 15px; display: grid; gap: 6px; }
+.feedback.good { background: var(--good-soft); border: 1px solid #b9e2c9; color: #125b38; }
+.feedback.bad { background: var(--bad-soft); border: 1px solid #f0c6c1; color: #8c2a24; }
+.feedback strong { font-family: var(--font-head); }
+.feedback ol { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.feedback .mono { background: rgba(255, 255, 255, 0.6); color: inherit; }
+
+.quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.quiz-actions .btn { padding: 10px 18px; font-size: 14px; }
+.hint { font-size: 14px; color: var(--muted); background: #fbfaf6; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+
+.result { display: grid; gap: 10px; justify-items: start; padding-top: 6px; }
+.result-title { font-size: 26px; font-weight: 800; }
+.result-score { font-family: var(--font-head); font-size: 18px; font-weight: 700; }
+.result-note { color: var(--muted); font-size: 15px; }
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--line); padding-block: 26px; }
+.foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; }
+.foot-note { color: #8b97a3; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { max-width: 420px; margin-inline: auto; }
+  .block-grid { grid-template-columns: minmax(0, 1fr); }
+  .shape-board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .practice-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .quiz-card { grid-template-columns: minmax(0, 1fr); }
+  .quiz-figure { min-height: 160px; }
+  .mistakes { grid-template-columns: minmax(0, 1fr); }
+  .apply-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .apply-card { grid-template-columns: minmax(0, 1fr); }
+  .apply-card__media { min-height: 0; height: 200px; }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 132px; }
+
+  .wrap { padding-inline: 18px; }
+
+  /* Menu jadi baris yang bisa digeser supaya status hitam tetap terlihat di ponsel */
+  .head-inner { flex-wrap: wrap; row-gap: 4px; padding-block: 10px 8px; min-height: 0; }
+  .nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .nav a { display: inline-flex; white-space: nowrap; flex: none; }
+
+  .shape-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero h1 { font-size: 30px; }
+  .hero-facts { gap: 14px; flex-wrap: wrap; }
+  #answer { flex: 1; min-width: 110px; }
+  .formula-table { font-size: 13.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Kartu bangun datar interaktif */
+.shape-card[role="button"] { cursor:pointer; text-align:center; }
+.shape-card[role="button"]:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+.shape-card[role="button"]:hover { border-color:var(--teal); }
+.shape-card::after { content:"Klik untuk melihat unsur & konsep"; color:var(--teal); font-size:10.5px; font-weight:600; }
+.shape-modal[hidden] { display:none !important; }
+.shape-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; }
+.shape-modal-backdrop { position:absolute; inset:0; background:rgba(15,23,42,.66); backdrop-filter:blur(3px); }
+.shape-modal-panel { position:relative; width:min(100%,620px); max-height:min(88vh,760px); overflow:auto; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:clamp(20px,4vw,30px); box-shadow:0 24px 80px rgba(0,0,0,.28); }
+.shape-modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:12px; }
+.shape-modal-head h3 { font-size:clamp(22px,4vw,30px); font-weight:800; }
+.shape-modal-close { flex:0 0 auto; width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); font-size:23px; cursor:pointer; }
+.shape-modal-concept { color:var(--muted); line-height:1.65; margin-bottom:18px; }
+.shape-modal-section { padding:15px 0; border-top:1px solid var(--line); }
+.shape-modal-section h4 { font-size:14px; color:var(--teal); margin-bottom:8px; font-weight:800; }
+.shape-modal-section ul { padding-left:20px; display:grid; gap:7px; line-height:1.55; }
+.shape-modal-formulas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.shape-modal-formula { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.shape-modal-formula small { display:block; color:var(--muted); margin-bottom:4px; }
+.shape-modal-formula strong { font-size:17px; }
+@media(max-width:420px) { .shape-modal-formulas { grid-template-columns:1fr; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#materi">Langsung ke materi</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#atas">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Bidang Datar<small>Matematika SMP</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Navigasi materi">
+      <a href="#pengertian">Pengertian</a>
+      <a href="#keliling">Keliling</a>
+      <a href="#luas">Luas</a>
+      <a href="#penerapan">Penerapan</a>
+      <a href="#rumus">Rumus</a>
+      <a class="nav-cta" href="#latihan">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Kelas VII–VIII · Geometri</p>
+        <h1>Kenali bidang datar,<br>hitung keliling &amp; luasnya.</h1>
+        <p class="lede">Mulai dari pengertian, rumus tiap bangun, contoh langkah demi langkah, lalu uji
+          pemahaman dengan soal latihan tiga level — lengkap dengan pembahasan.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#pengertian">Mulai belajar</a>
+          <a class="btn btn-ghost" href="#latihan">Langsung latihan</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>7</strong> bangun datar</li>
+          <li><strong>3</strong> level soal</li>
+          <li><strong>13</strong> soal + pembahasan</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 360" role="img">
+          <rect x="28" y="34" width="150" height="150" rx="10" class="art-shape art-1"></rect>
+          <path d="M300 40 L372 110 L300 180 L228 110 Z" class="art-shape art-2"></path>
+          <path d="M60 300 L210 300 L135 190 Z" class="art-shape art-3"></path>
+          <path d="M255 300 L340 300 L375 210 L290 210 Z" class="art-shape art-4"></path>
+          <path d="M110 44 l20 20 M378 76 l16 16" class="art-line"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="materi">
+    <div class="wrap">
+      <article class="block" id="pengertian">
+        <header class="block-head">
+          <p class="kicker">Bagian 1</p>
+          <h2>Apa itu bidang datar?</h2>
+        </header>
+
+        <div class="block-grid">
+          <div>
+            <p class="definition">
+              <strong>Bidang datar</strong> adalah bangun dua dimensi yang hanya memiliki
+              <em>panjang</em> dan <em>lebar</em>, tetapi tidak memiliki tinggi atau ketebalan.
+              Karena itu bidang datar <strong>tidak memiliki volume</strong> — yang bisa dihitung
+              hanyalah panjang tepinya (<mark>keliling</mark>) dan daerah yang ditutupinya (<mark>luas</mark>).
+            </p>
+
+            <h3 class="sub">Ciri-ciri</h3>
+            <ul class="checklist">
+              <li>Terletak pada satu bidang rata (tidak melengkung ke ruang).</li>
+              <li>Punya panjang dan lebar, tanpa ketebalan.</li>
+              <li>Dibatasi oleh garis lurus.</li>
+              <li>Contoh: persegi, persegi panjang, segitiga, jajar genjang, trapesium, belah ketupat,
+                dan layang-layang.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Bukan bidang datar:</strong> kubus, balok, bola, tabung, dan kerucut — semuanya
+              bangun ruang (tiga dimensi) sehingga punya volume.
+            </div>
+          </div>
+
+          <div class="shape-board" aria-label="Delapan contoh bidang datar">
+            <figure class="shape-card" data-shape="Persegi" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Persegi">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="25" y="18" width="70" height="70" class="s"></rect></svg>
+              <figcaption>Persegi</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Persegi panjang" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Persegi panjang">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="15" y="25" width="90" height="52" class="s"></rect></svg>
+              <figcaption>Persegi panjang</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Segitiga" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Segitiga">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 74 L102 74 L60 20 Z" class="s"></path></svg>
+              <figcaption>Segitiga</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Jajar genjang" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Jajar genjang">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M30 74 L110 74 L90 24 L10 24 Z" class="s"></path></svg>
+              <figcaption>Jajar genjang</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Trapesium" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Trapesium">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 74 L106 74 L86 24 L34 24 Z" class="s"></path></svg>
+              <figcaption>Trapesium</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Belah ketupat" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Belah ketupat">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 16 L104 47 L60 78 L16 47 Z" class="s"></path></svg>
+              <figcaption>Belah ketupat</figcaption>
+            </figure>
+            <figure class="shape-card" data-shape="Layang-layang" role="button" tabindex="0" aria-label="Lihat unsur dan konsep Layang-layang">
+              <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 12 L100 42 L60 80 L20 42 Z" class="s"></path></svg>
+              <figcaption>Layang-layang</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="block" id="keliling">
+        <header class="block-head">
+          <p class="kicker">Bagian 2</p>
+          <h2>Keliling: panjang tepi bangun</h2>
+        </header>
+
+        <p class="definition">
+          <strong>Keliling</strong> adalah jumlah panjang semua sisi yang membatasi bangun datar.
+          Bayangkan kamu berjalan mengelilingi taman sekali putaran penuh — panjang lintasan itulah kelilingnya.
+          Satuan keliling adalah satuan panjang: <mark>cm</mark>, <mark>m</mark>, <mark>km</mark>.
+        </p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>Persegi</h3>
+            <p class="formula">K = 4 × s</p>
+            <p class="note">s = panjang sisi</p>
+          </div>
+          <div class="formula-card">
+            <h3>Persegi panjang</h3>
+            <p class="formula">K = 2 × (p + l)</p>
+            <p class="note">p = panjang, l = lebar</p>
+          </div>
+          <div class="formula-card">
+            <h3>Segitiga</h3>
+            <p class="formula">K = a + b + c</p>
+            <p class="note">a, b, c = panjang ketiga sisi</p>
+          </div>
+          <div class="formula-card">
+            <h3>Jajar genjang</h3>
+            <p class="formula">K = 2 × (a + b)</p>
+            <p class="note">a, b = dua sisi yang berbeda</p>
+          </div>
+          <div class="formula-card">
+            <h3>Trapesium</h3>
+            <p class="formula">K = a + b + c + d</p>
+            <p class="note">jumlah keempat sisinya</p>
+          </div>
+          <div class="formula-card">
+            <h3>Belah ketupat</h3>
+            <p class="formula">K = 4 × s</p>
+            <p class="note">semua sisi sama panjang</p>
+          </div>
+          <div class="formula-card">
+            <h3>Layang-layang</h3>
+            <p class="formula">K = 2 × (a + b)</p>
+            <p class="note">dua pasang sisi sama panjang</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3 class="sub">Contoh soal</h3>
+          <p>Sebuah persegi panjang berukuran panjang 12 cm dan lebar 7 cm. Berapa kelilingnya?</p>
+          <ol class="steps">
+            <li>Tulis rumus: <span class="mono">K = 2 × (p + l)</span></li>
+            <li>Masukkan angka: <span class="mono">K = 2 × (12 + 7)</span></li>
+            <li>Hitung dalam kurung: <span class="mono">12 + 7 = 19</span></li>
+            <li>Kalikan: <span class="mono">K = 2 × 19 = 38</span></li>
+          </ol>
+          <p class="answer">Jadi kelilingnya <strong>38 cm</strong>.</p>
+        </div>
+      </article>
+
+      <article class="block" id="luas">
+        <header class="block-head">
+          <p class="kicker">Bagian 3</p>
+          <h2>Luas: besar daerah yang ditutupi</h2>
+        </header>
+
+        <p class="definition">
+          <strong>Luas</strong> adalah ukuran daerah di dalam batas bangun datar. Kalau keliling dihitung
+          dengan “berjalan di tepi”, luas dihitung dengan “menutup permukaan”. Satuan luas memakai
+          satuan panjang <em>kuadrat</em>: <mark>cm²</mark>, <mark>m²</mark>, <mark>km²</mark>.
+        </p>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>Persegi</h3>
+            <p class="formula">L = s × s = s²</p>
+          </div>
+          <div class="formula-card">
+            <h3>Persegi panjang</h3>
+            <p class="formula">L = p × l</p>
+          </div>
+          <div class="formula-card">
+            <h3>Segitiga</h3>
+            <p class="formula">L = ½ × a × t</p>
+            <p class="note">a = alas, t = tinggi (tegak lurus alas)</p>
+          </div>
+          <div class="formula-card">
+            <h3>Jajar genjang</h3>
+            <p class="formula">L = a × t</p>
+          </div>
+          <div class="formula-card">
+            <h3>Trapesium</h3>
+            <p class="formula">L = ½ × (a + b) × t</p>
+            <p class="note">a, b = sisi sejajar</p>
+          </div>
+          <div class="formula-card">
+            <h3>Belah ketupat</h3>
+            <p class="formula">L = ½ × d₁ × d₂</p>
+            <p class="note">d₁, d₂ = diagonal</p>
+          </div>
+          <div class="formula-card">
+            <h3>Layang-layang</h3>
+            <p class="formula">L = ½ × d₁ × d₂</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3 class="sub">Contoh soal</h3>
+          <p>Sebuah segitiga memiliki alas 10 cm dan tinggi 6 cm. Berapa luasnya?</p>
+          <ol class="steps">
+            <li>Tulis rumus: <span class="mono">L = ½ × a × t</span></li>
+            <li>Masukkan angka: <span class="mono">L = ½ × 10 × 6</span></li>
+            <li>Hitung: <span class="mono">½ × 10 = 5</span>, lalu <span class="mono">5 × 6 = 30</span></li>
+          </ol>
+          <p class="answer">Jadi luasnya <strong>30 cm²</strong>.</p>
+        </div>
+      </article>
+
+      <article class="block" id="penerapan">
+        <header class="block-head">
+          <p class="kicker">Bagian 4</p>
+          <h2>Penerapan di kehidupan sehari-hari</h2>
+          <p class="lede">Bidang datar bukan hanya soal di buku. Setiap bangun di bawah ini muncul di rumah,
+            jalan, dan benda yang kamu pakai — lengkap dengan foto nyata dari Unsplash.</p>
+        </header>
+
+        <div class="apply-grid">
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1614598632980-35ee54daa5b9?auto=format&fit=crop&w=900&q=75"
+                   alt="Ubin lantai berukuran persegi" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Persegi</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Persegi — sisi sama panjang</h3>
+              <ul class="apply-list">
+                <li><strong>Ubin lantai &amp; dinding</strong> — dipasang rapat karena keempat sisinya sama,
+                  sehingga tidak menyisakan celah.</li>
+                <li><strong>Papan catur</strong> — 64 petak persegi berukuran sama.</li>
+                <li><strong>Kertas origami dan foto polaroid</strong> — sisi sama memudahkan melipat dan membingkai.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> lis tepi meja, panjang tali untuk mengikat kardus.</p>
+              <p class="apply-use"><span>Luas →</span> menghitung jumlah ubin penutup lantai.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1559833254-3daf7bc8c541?auto=format&fit=crop&w=900&q=75"
+                   alt="Jendela kayu berbingkai persegi panjang" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Persegi panjang</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Persegi panjang — sisi berhadapan sama</h3>
+              <ul class="apply-list">
+                <li><strong>Pintu, jendela, layar HP dan TV</strong> — semua sisinya berpasangan sama panjang
+                  dengan sudut 90°.</li>
+                <li><strong>Buku, meja belajar, lapangan sepak bola</strong> — mudah disusun dan diukur.</li>
+                <li><strong>Keramik dinding</strong> — ukuran 20 × 40 cm dipasang berjajar.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> kusen jendela, pagar lapangan, bingkai foto.</p>
+              <p class="apply-use"><span>Luas →</span> cat dinding, kaca jendela, taplak meja.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1771875600059-665063b27d2d?auto=format&fit=crop&w=900&q=75"
+                   alt="Potongan pizza berbentuk segitiga" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Segitiga</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Segitiga — paling kuat menahan gaya</h3>
+              <ul class="apply-list">
+                <li><strong>Potongan pizza dan kue</strong> — dipotong dari titik tengah, jadi berbentuk segitiga.</li>
+                <li><strong>Rangka atap rumah</strong> — susunan segitiga membuat atap kokoh dan tidak mudah bergeser.</li>
+                <li><strong>Rambu lalu lintas dan segitiga pengaman mobil</strong>.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> renda pada bendera segitiga, panjang rangka.</p>
+              <p class="apply-use"><span>Luas →</span> kain layar perahu, luas bidang atap.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1655300256335-beef51a914fe?auto=format&fit=crop&w=900&q=75"
+                   alt="Panel surya di atap rumah tampak miring" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Jajar genjang</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Jajar genjang — miring tetapi sejajar</h3>
+              <ul class="apply-list">
+                <li><strong>Panel surya di atap</strong> — saat difoto miring, bentuknya menjadi jajar genjang.</li>
+                <li><strong>Motif lantai dan dinding miring</strong> — dipasang bergeser agar terlihat dinamis.</li>
+                <li><strong>Kaca jendela miring pada bangunan modern</strong>.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> rangka tepi panel, lis bingkai.</p>
+              <p class="apply-use"><span>Luas →</span> memperkirakan daya yang bisa ditampung atap.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1727777266423-6a33048e4894?auto=format&fit=crop&w=900&q=75"
+                   alt="Bidang atap rumah yang berbentuk trapesium" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Trapesium</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Trapesium — sepasang sisi sejajar</h3>
+              <ul class="apply-list">
+                <li><strong>Bidang atap rumah</strong> — sisi atas lebih pendek daripada sisi bawah.</li>
+                <li><strong>Tas tangan dan potongan kue</strong> — bentuknya menyempit di satu sisi.</li>
+                <li><strong>Talang air dan potongan jembatan</strong> pada gambar teknik.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> lis tepi tas, panjang talang.</p>
+              <p class="apply-use"><span>Luas →</span> bahan kain atau kulit untuk sisi tas.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1669967282608-2917ed5c4d05?auto=format&fit=crop&w=900&q=75"
+                   alt="Ubin hitam putih bermotif belah ketupat" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Belah ketupat</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Belah ketupat — empat sisi sama, diagonal tegak lurus</h3>
+              <ul class="apply-list">
+                <li><strong>Motif ubin lantai</strong> — ubin diputar 45° sehingga tampak seperti belah ketupat.</li>
+                <li><strong>Ketupat</strong> — anyaman janur yang memang berbentuk belah ketupat.</li>
+                <li><strong>Motif kain dan keramik tradisional</strong>.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> tali pengikat ketupat, lis tepi ubin.</p>
+              <p class="apply-use"><span>Luas →</span> menghitung kebutuhan ubin motif.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="apply-card">
+            <div class="apply-card__media">
+              <img src="https://images.unsplash.com/photo-1780194119031-9ef8f161cce5?auto=format&fit=crop&w=900&q=75"
+                   alt="Layang-layang warna-warni terbang di langit" loading="lazy" width="900" height="600">
+              <span class="apply-card__badge">Layang-layang</span>
+            </div>
+            <figcaption class="apply-card__body">
+              <h3>Layang-layang — dua pasang sisi sama panjang</h3>
+              <ul class="apply-list">
+                <li><strong>Layang-layang mainan</strong> — rangka bambu dengan diagonal yang menjadi penopang.</li>
+                <li><strong>Motif keramik dan pola dinding</strong> — variasi bentuk belah ketupat.</li>
+                <li><strong>Susunan lampu atau ubin dekoratif</strong> di taman.</li>
+              </ul>
+              <p class="apply-use"><span>Keliling →</span> panjang rangka bambu dan tali tepi.</p>
+              <p class="apply-use"><span>Luas →</span> kebutuhan kertas atau kain penutup layang-layang.</p>
+            </figcaption>
+          </figure>
+
+          
+        </div>
+
+        <div class="callout callout-two">
+          <p><strong>Keliling dipakai saat membeli bahan yang <em>mengelilingi</em> bangun:</strong> pagar,
+            lis, kusen, tali, dan renda.</p>
+          <p><strong>Luas dipakai saat menutup <em>permukaan</em>:</strong> cat dinding, keramik lantai,
+            kaca, kain, dan kertas.</p>
+        </div>
+
+        <p class="credit">Foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>
+          (lisensi Unsplash, bebas dipakai).</p>
+      </article>
+
+      <article class="block" id="rumus">
+        <header class="block-head">
+          <p class="kicker">Bagian 5 · Rangkuman</p>
+          <h2>Tabel rumus &amp; hal yang sering keliru</h2>
+        </header>
+
+        <div class="table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr><th>Bangun</th><th>Keliling</th><th>Luas</th><th>Catatan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Persegi</td><td class="mono">4s</td><td class="mono">s²</td><td>semua sisi sama</td></tr>
+              <tr><td>Persegi panjang</td><td class="mono">2(p + l)</td><td class="mono">p × l</td><td>sudut 90°</td></tr>
+              <tr><td>Segitiga</td><td class="mono">a + b + c</td><td class="mono">½ a t</td><td>t tegak lurus alas</td></tr>
+              <tr><td>Jajar genjang</td><td class="mono">2(a + b)</td><td class="mono">a t</td><td>tinggi tegak lurus alas</td></tr>
+              <tr><td>Trapesium</td><td class="mono">a + b + c + d</td><td class="mono">½ (a + b) t</td><td>a dan b sejajar</td></tr>
+              <tr><td>Belah ketupat</td><td class="mono">4s</td><td class="mono">½ d₁ d₂</td><td>diagonal berpotongan tegak lurus</td></tr>
+              <tr><td>Layang-layang</td><td class="mono">2(a + b)</td><td class="mono">½ d₁ d₂</td><td>dua pasang sisi sama</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mistakes">
+          <div>
+            <h3 class="sub">Sering keliru</h3>
+            <ul class="checklist check-warn">
+              <li>Menukar keliling dan luas — keliling bersatuan <em>cm</em>, luas bersatuan <em>cm²</em>.</li>
+              <li>Memakai sisi miring sebagai tinggi segitiga; tinggi harus tegak lurus alas.</li>
+              <li>Lupa mengalikan ½ pada segitiga, trapesium, dan belah ketupat.</li>
+              <li>Lupa mengkuadratkan satuan saat mengubah m² ke cm² (1 m² = 10.000 cm²).</li>
+              <li>Tidak menyamakan satuan dulu (mis. meter dengan sentimeter).</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Tips</h3>
+            <ul class="checklist check-tip">
+              <li>Gambar sketsa dan tulis ukuran yang diketahui.</li>
+              <li>Tulis rumus dulu, baru masukkan angka.</li>
+              <li>Periksa satuan di akhir jawaban.</li>
+              <li>Cek kewajaran: luas tidak mungkin lebih kecil daripada panjang sisinya.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section practice" id="latihan">
+    <div class="wrap">
+      <div class="practice-head">
+        <div>
+          <p class="kicker">Bagian 6</p>
+          <h2>Latihan soal</h2>
+          <p class="lede">Pilih level, jawab dengan angka, lalu tekan <em>Periksa</em>. Setiap soal punya
+            pembahasan langkah demi langkah.</p>
+        </div>
+        <div class="level-tabs" role="tablist" aria-label="Pilih level soal">
+          <button class="level-tab" role="tab" data-level="1" aria-selected="true">Level 1<span>Dasar</span></button>
+          <button class="level-tab" role="tab" data-level="2" aria-selected="false">Level 2<span>Dua langkah</span></button>
+          <button class="level-tab" role="tab" data-level="3" aria-selected="false">Level 3<span>Cerita &amp; gabungan</span></button>
+        </div>
+      </div>
+
+      <div class="quiz" id="quiz" aria-live="polite">
+        <div class="quiz-top">
+          <div class="quiz-meta">
+            <span class="quiz-level" id="quiz-level">Level 1 · Dasar</span>
+            <span class="quiz-progress-text" id="quiz-progress-text">Soal 1 dari 5</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Kemajuan soal" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <span id="progress-bar"></span>
+          </div>
+          <div class="quiz-score" id="quiz-score">Skor 0/5</div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-figure" id="quiz-figure" aria-hidden="true"></div>
+
+          <div class="quiz-body">
+            <p class="quiz-prompt" id="quiz-prompt">Memuat soal…</p>
+
+            <form class="answer-form" id="answer-form" novalidate>
+              <label class="answer-label" for="answer">Jawaban</label>
+              <div class="answer-row">
+                <input id="answer" name="answer" type="text" inputmode="decimal" autocomplete="off"
+                       placeholder="tulis angka" aria-describedby="answer-help">
+                <span class="unit" id="answer-unit">cm</span>
+                <button class="btn" type="submit" id="check-btn">Periksa</button>
+              </div>
+              <p class="answer-help" id="answer-help">Tulis angka saja, tanpa satuan. Boleh memakai koma atau titik desimal.</p>
+            </form>
+
+            <div class="feedback" id="feedback" hidden></div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-ghost" type="button" id="hint-btn">Petunjuk</button>
+              <button class="btn" type="button" id="next-btn" hidden>Soal berikutnya →</button>
+            </div>
+
+            <p class="hint" id="hint" hidden></p>
+          </div>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <h3 class="result-title" id="result-title">Selesai!</h3>
+          <p class="result-score" id="result-score"></p>
+          <p class="result-note" id="result-note"></p>
+          <div class="result-actions">
+            <button class="btn" type="button" id="retry-btn">Ulangi level ini</button>
+            <button class="btn btn-ghost" type="button" id="next-level-btn">Coba level berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>Bidang datar · materi &amp; latihan untuk SMP. Dibuat untuk belajar mandiri.</p>
+    <p class="foot-note">Semua jawaban diperiksa otomatis; pembahasan muncul setelah kamu menjawab.</p>
+  </div>
+</footer>
+
+<script>
+/* Bidang Datar — mesin latihan soal (level 1–3) */
+
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------------ Figures */
+
+  const label = (x, y, text, cls = "figure-dim") =>
+    `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle">${text}</text>`;
+
+  const dashed = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="line"></line>`;
+
+  const figures = {
+    persegi: ({ s }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Persegi dengan sisi ${s}">
+        <rect x="80" y="40" width="120" height="120" class="shape"></rect>
+        ${label(140, 182, s)}
+        ${label(212, 104, s, "figure-label")}
+      </svg>`,
+
+    persegipanjang: ({ p, l }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Persegi panjang ${p} kali ${l}">
+        <rect x="50" y="55" width="180" height="90" class="shape"></rect>
+        ${label(140, 174, p)}
+        ${label(248, 104, l)}
+      </svg>`,
+
+    segitiga: ({ a, t, sisi }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Segitiga dengan alas ${a} dan tinggi ${t}">
+        <path d="M40 160 L240 160 L150 40 Z" class="shape"></path>
+        ${dashed(150, 40, 150, 160)}
+        ${label(140, 182, a)}
+        ${label(164, 106, t, "figure-label")}
+        ${sisi ? label(70, 104, sisi, "figure-label") : ""}
+      </svg>`,
+
+    jajargenjang: ({ a, t, b }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Jajar genjang alas ${a} tinggi ${t}">
+        <path d="M55 160 L235 160 L205 45 L25 45 Z" class="shape"></path>
+        ${dashed(115, 45, 115, 160)}
+        ${label(150, 182, a)}
+        ${label(130, 106, t, "figure-label")}
+        ${b ? label(48, 40, b, "figure-label") : ""}
+      </svg>`,
+
+    trapesium: ({ a, b, t }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Trapesium sisi sejajar ${a} dan ${b}">
+        <path d="M30 160 L250 160 L185 55 L95 55 Z" class="shape"></path>
+        ${dashed(140, 55, 140, 160)}
+        ${label(140, 182, b)}
+        ${label(140, 44, a, "figure-label")}
+        ${label(158, 112, t, "figure-label")}
+      </svg>`,
+
+    belahketupat: ({ d1, d2, s }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Belah ketupat diagonal ${d1} dan ${d2}">
+        <path d="M140 25 L245 100 L140 175 L35 100 Z" class="shape"></path>
+        ${dashed(140, 25, 140, 175)}
+        ${dashed(35, 100, 245, 100)}
+        ${label(118, 100, d1, "figure-label")}
+        ${label(140, 20, d2, "figure-label")}
+        ${s ? label(206, 34, s, "figure-label") : ""}
+      </svg>`,
+
+    layanglayang: ({ d1, d2 }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Layang-layang diagonal ${d1} dan ${d2}">
+        <path d="M140 20 L212 92 L140 180 L68 92 Z" class="shape"></path>
+        ${dashed(140, 20, 140, 180)}
+        ${dashed(68, 92, 212, 92)}
+        ${label(118, 92, d1, "figure-label")}
+        ${label(140, 14, d2, "figure-label")}
+      </svg>`,
+
+
+    segitigasiku: ({ a, b }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Segitiga siku-siku dengan sisi tegak ${a} dan ${b}">
+        <path d="M60 160 L230 160 L60 40 Z" class="shape"></path>
+        <path d="M60 140 L80 140 L80 160" fill="none" stroke="var(--muted)" stroke-width="1.4"></path>
+        ${label(145, 182, a)}
+        ${label(40, 104, b, "figure-label")}
+        ${label(160, 92, "?", "figure-label")}
+      </svg>`,
+
+    lantai: ({ p, l }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Lantai berukuran ${p} kali ${l}">
+        <rect x="45" y="45" width="190" height="120" class="shape-2" fill="none"></rect>
+        ${[1, 2, 3, 4, 5].map((i) => `<line x1="${45 + i * 31.6}" y1="45" x2="${45 + i * 31.6}" y2="165" stroke="var(--amber)" stroke-width="1" opacity=".55"></line>`).join("")}
+        ${[1, 2].map((i) => `<line x1="45" y1="${45 + i * 40}" x2="235" y2="${45 + i * 40}" stroke="var(--amber)" stroke-width="1" opacity=".55"></line>`).join("")}
+        ${label(140, 186, p)}
+        ${label(252, 108, l, "figure-label")}
+      </svg>`,
+
+    taman: ({ p, l }) => `
+      <svg viewBox="0 0 280 200" role="img" aria-label="Taman berukuran ${p} kali ${l}">
+        <rect x="45" y="50" width="190" height="110" class="shape-2"></rect>
+        <path d="M45 50 h190 v110 h-190 Z" fill="none" stroke="var(--amber)" stroke-width="3" stroke-dasharray="7 5"></path>
+        ${label(140, 182, p)}
+        ${label(252, 108, l, "figure-label")}
+      </svg>`,
+  };
+
+  const figureFor = (spec) => (spec && figures[spec.type] ? figures[spec.type](spec.labels || {}) : "");
+
+  /* ------------------------------------------------------------------ Questions */
+
+  const QUESTIONS = {
+    1: [
+      {
+        prompt: "Sebuah persegi memiliki panjang sisi 9 cm. Berapa kelilingnya?",
+        figure: { type: "persegi", labels: { s: "9 cm" } },
+        answer: 36,
+        unit: "cm",
+        hint: "Keliling persegi adalah jumlah keempat sisinya: K = 4 × s.",
+        steps: ["K = 4 × s", "K = 4 × 9", "K = 36"],
+      },
+      {
+        prompt: "Sebuah persegi panjang berukuran panjang 12 cm dan lebar 8 cm. Berapa luasnya?",
+        figure: { type: "persegipanjang", labels: { p: "12 cm", l: "8 cm" } },
+        answer: 96,
+        unit: "cm²",
+        hint: "Luas persegi panjang adalah panjang × lebar.",
+        steps: ["L = p × l", "L = 12 × 8", "L = 96"],
+      },
+      {
+        prompt: "Sebuah segitiga memiliki alas 10 cm dan tinggi 6 cm. Berapa luasnya?",
+        figure: { type: "segitiga", labels: { a: "10 cm", t: "6 cm" } },
+        answer: 30,
+        unit: "cm²",
+        hint: "Luas segitiga setengah dari alas × tinggi.",
+        steps: ["L = ½ × a × t", "L = ½ × 10 × 6", "L = 5 × 6 = 30"],
+      },
+      {
+        prompt: "Sebuah jajar genjang memiliki alas 9 cm dan tinggi 4 cm. Berapa luasnya?",
+        figure: { type: "jajargenjang", labels: { a: "9 cm", t: "4 cm" } },
+        answer: 36,
+        unit: "cm²",
+        hint: "Luas jajar genjang sama dengan alas × tinggi (bukan sisi miring).",
+        steps: ["L = a × t", "L = 9 × 4", "L = 36"],
+      },
+],
+
+    2: [
+      {
+        prompt: "Sebuah persegi memiliki keliling 36 cm. Berapa luas persegi tersebut?",
+        figure: { type: "persegi", labels: { s: "K = 36 cm" } },
+        answer: 81,
+        unit: "cm²",
+        hint: "Cari dulu panjang sisinya dari keliling, baru hitung luas.",
+        steps: ["K = 4s → 36 = 4s", "s = 9 cm", "L = s² = 9 × 9 = 81"],
+      },
+      {
+        prompt: "Keliling sebuah persegi panjang 40 cm dan panjangnya 12 cm. Berapa luasnya?",
+        figure: { type: "persegipanjang", labels: { p: "12 cm", l: "…" } },
+        answer: 96,
+        unit: "cm²",
+        hint: "Gunakan K = 2(p + l) untuk mencari lebar lebih dulu.",
+        steps: ["K = 2(p + l) → 40 = 2(12 + l)", "20 = 12 + l → l = 8 cm", "L = p × l = 12 × 8 = 96"],
+      },
+      {
+        prompt: "Sebuah trapesium memiliki sisi sejajar 8 cm dan 14 cm serta tinggi 6 cm. Berapa luasnya?",
+        figure: { type: "trapesium", labels: { a: "8 cm", b: "14 cm", t: "6 cm" } },
+        answer: 66,
+        unit: "cm²",
+        hint: "Jumlahkan dulu kedua sisi sejajar, lalu kalikan setengah tinggi.",
+        steps: ["L = ½ × (a + b) × t", "L = ½ × (8 + 14) × 6", "L = ½ × 22 × 6 = 11 × 6 = 66"],
+      },
+{
+        prompt: "Sebuah segitiga sama sisi memiliki keliling 27 cm. Berapa panjang satu sisinya?",
+        figure: { type: "segitiga", labels: { a: "K = 27 cm", t: "sama sisi" } },
+        answer: 9,
+        unit: "cm",
+        hint: "Segitiga sama sisi punya tiga sisi yang sama panjang.",
+        steps: ["K = 3 × s", "27 = 3 × s", "s = 27 ÷ 3 = 9"],
+      },
+    ],
+
+    3: [
+      {
+        prompt:
+          "Sebuah taman berbentuk persegi panjang berukuran 20 m × 15 m akan dipasangi pagar di sepanjang kelilingnya. Jika biaya pagar Rp25.000 per meter, berapa total biaya yang dibutuhkan?",
+        figure: { type: "taman", labels: { p: "20 m", l: "15 m" } },
+        answer: 1750000,
+        unit: "Rp",
+        hint: "Hitung keliling taman dulu, lalu kalikan dengan biaya per meter.",
+        steps: [
+          "K = 2 × (20 + 15) = 2 × 35 = 70 m",
+          "Biaya = 70 × Rp25.000",
+          "Biaya = Rp1.750.000",
+        ],
+      },
+      {
+        prompt: "Belah ketupat memiliki diagonal 12 cm dan 16 cm. Berapa luasnya?",
+        figure: { type: "belahketupat", labels: { d1: "12 cm", d2: "16 cm" } },
+        answer: 96,
+        unit: "cm²",
+        hint: "Luas belah ketupat = setengah hasil kali kedua diagonalnya.",
+        steps: ["L = ½ × d₁ × d₂", "L = ½ × 12 × 16", "L = 6 × 16 = 96"],
+      },
+      {
+        prompt:
+          "Lantai kamar berukuran 6 m × 4 m akan dipasangi keramik berukuran 40 cm × 40 cm. Berapa banyak keramik yang dibutuhkan?",
+        figure: { type: "lantai", labels: { p: "6 m", l: "4 m" } },
+        answer: 150,
+        unit: "keramik",
+        hint: "Samakan satuan ke sentimeter, lalu bagi luas lantai dengan luas satu keramik.",
+        steps: [
+          "6 m = 600 cm dan 4 m = 400 cm",
+          "Luas lantai = 600 × 400 = 240.000 cm²",
+          "Luas 1 keramik = 40 × 40 = 1.600 cm²",
+          "Banyak keramik = 240.000 ÷ 1.600 = 150",
+        ],
+      },
+      {
+        prompt: "Layang-layang memiliki diagonal 24 cm dan 10 cm. Berapa luasnya?",
+        figure: { type: "layanglayang", labels: { d1: "10 cm", d2: "24 cm" } },
+        answer: 120,
+        unit: "cm²",
+        hint: "Rumus luas layang-layang sama dengan belah ketupat.",
+        steps: ["L = ½ × d₁ × d₂", "L = ½ × 24 × 10", "L = 12 × 10 = 120"],
+      },
+      {
+        prompt:
+          "Sebuah segitiga siku-siku memiliki dua sisi tegak 6 cm dan 8 cm. Berapa keliling segitiga tersebut?",
+        figure: { type: "segitigasiku", labels: { a: "8 cm", b: "6 cm" } },
+        answer: 24,
+        unit: "cm",
+        hint: "Cari sisi miring dengan teorema Pythagoras, lalu jumlahkan ketiga sisi.",
+        steps: [
+          "Sisi miring = √(6² + 8²) = √(36 + 64)",
+          "Sisi miring = √100 = 10 cm",
+          "K = 6 + 8 + 10 = 24",
+        ],
+      },
+    ],
+  };
+
+  const LEVEL_INFO = {
+    1: { name: "Level 1 · Dasar", note: "Rumus langsung dengan ukuran yang sudah diketahui." },
+    2: { name: "Level 2 · Dua langkah", note: "Perlu mencari satu ukuran dulu, lalu menghitung." },
+    3: { name: "Level 3 · Cerita & gabungan", note: "Soal cerita, satuan berbeda, dan Pythagoras." },
+  };
+
+  /* ------------------------------------------------------------------ Numbers */
+
+  const parseNumber = (input) => {
+    const cleaned = String(input).replace(/[^\d.,-]/g, "");
+    if (!cleaned) return NaN;
+
+    if (cleaned.includes(".") && cleaned.includes(",")) {
+      const cut = Math.max(cleaned.lastIndexOf("."), cleaned.lastIndexOf(","));
+      return Number(`${cleaned.slice(0, cut).replace(/[.,]/g, "")}.${cleaned.slice(cut + 1)}`);
+    }
+
+    if (cleaned.includes(",")) {
+      const parts = cleaned.split(",");
+      if (parts.length === 2 && parts[1].length <= 2) return Number(`${parts[0]}.${parts[1]}`);
+      return Number(parts.join(""));
+    }
+
+    const parts = cleaned.split(".");
+    if (parts.length === 2) return Number(cleaned);
+    return Number(parts.join(""));
+  };
+
+  const formatAnswer = (question) => {
+    const value = question.answer;
+    if (question.unit === "Rp") {
+      return `Rp${value.toLocaleString("id-ID")}`;
+    }
+    const formatted = Number.isInteger(value) ? String(value) : value.toLocaleString("id-ID");
+    return `${formatted} ${question.unit}`;
+  };
+
+  const isCorrect = (input, question) => {
+    const value = parseNumber(input);
+    if (!Number.isFinite(value)) return false;
+    if (!Number.isFinite(question.answer)) return false;
+    return Math.abs(value - question.answer) < 0.011;
+  };
+
+  /* ------------------------------------------------------------------ State */
+
+  const STORAGE_KEY = "bidang-datar.progress.v1";
+  const state = {
+    level: 1,
+    index: 0,
+    score: 0,
+    answered: false,
+    best: loadBest(),
+  };
+
+  function loadBest() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveBest() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.best));
+    } catch {
+      /* storage may be disabled */
+    }
+  }
+
+  /* ------------------------------------------------------------------ Elements */
+
+  const el = {
+    levelTabs: Array.from(document.querySelectorAll(".level-tab")),
+    quizLevel: document.getElementById("quiz-level"),
+    progressText: document.getElementById("quiz-progress-text"),
+    progressBar: document.getElementById("progress-bar"),
+    progressWrap: document.querySelector(".progress"),
+    score: document.getElementById("quiz-score"),
+    figure: document.getElementById("quiz-figure"),
+    prompt: document.getElementById("quiz-prompt"),
+    form: document.getElementById("answer-form"),
+    input: document.getElementById("answer"),
+    unit: document.getElementById("answer-unit"),
+    check: document.getElementById("check-btn"),
+    feedback: document.getElementById("feedback"),
+    hintBtn: document.getElementById("hint-btn"),
+    hint: document.getElementById("hint"),
+    next: document.getElementById("next-btn"),
+    result: document.getElementById("result"),
+    resultTitle: document.getElementById("result-title"),
+    resultScore: document.getElementById("result-score"),
+    resultNote: document.getElementById("result-note"),
+    retry: document.getElementById("retry-btn"),
+    nextLevel: document.getElementById("next-level-btn"),
+  };
+
+  const currentQuestions = () => QUESTIONS[state.level];
+  const current = () => currentQuestions()[state.index];
+
+  /* ------------------------------------------------------------------ Render */
+
+  function render() {
+    const questions = currentQuestions();
+    const question = questions[state.index];
+    const total = questions.length;
+
+    el.quizLevel.textContent = LEVEL_INFO[state.level].name;
+    el.progressText.textContent = `Soal ${state.index + 1} dari ${total}`;
+    el.score.textContent = `Skor ${state.score}/${total}`;
+    el.progressBar.style.width = `${(state.index / total) * 100}%`;
+    el.progressWrap.setAttribute("aria-valuemax", String(total));
+    el.progressWrap.setAttribute("aria-valuenow", String(state.index));
+
+    el.figure.innerHTML = figureFor(question.figure);
+    el.prompt.textContent = question.prompt;
+    el.unit.textContent = question.unit;
+    el.input.value = "";
+    el.input.disabled = false;
+    el.check.disabled = false;
+    el.feedback.hidden = true;
+    el.feedback.className = "feedback";
+    el.feedback.innerHTML = "";
+    el.hint.hidden = true;
+    el.hint.textContent = question.hint || "";
+    el.next.hidden = true;
+    el.result.hidden = true;
+    state.answered = false;
+
+    el.levelTabs.forEach((tab) => tab.setAttribute("aria-selected", String(Number(tab.dataset.level) === state.level)));
+    el.input.focus({ preventScroll: true });
+  }
+
+  function showFeedback(kind, html) {
+    el.feedback.className = `feedback ${kind}`;
+    el.feedback.innerHTML = html;
+    el.feedback.hidden = false;
+  }
+
+  function stepsList(question) {
+    return `<ol>${question.steps.map((step) => `<li>${step}</li>`).join("")}</ol>`;
+  }
+
+  function checkAnswer(event) {
+    event?.preventDefault();
+    if (state.answered) return;
+
+    const question = current();
+    const value = el.input.value.trim();
+    if (!value) {
+      el.input.focus();
+      return;
+    }
+
+    state.answered = true;
+    el.input.disabled = true;
+    el.check.disabled = true;
+    el.hint.hidden = true;
+
+    const correct = isCorrect(value, question);
+    if (correct) state.score += 1;
+    el.score.textContent = `Skor ${state.score}/${currentQuestions().length}`;
+
+    if (correct) {
+      showFeedback("good", `<strong>Benar!</strong><span>Jawabanmu sesuai. Berikut langkahnya:</span>${stepsList(question)}`);
+    } else {
+      showFeedback(
+        "bad",
+        `<strong>Belum tepat.</strong><span>Jawaban yang benar: <b>${formatAnswer(question)}</b>. Perhatikan langkahnya:</span>${stepsList(question)}`,
+      );
+    }
+
+    const isLast = state.index === currentQuestions().length - 1;
+    if (isLast) {
+      el.progressBar.style.width = "100%";
+      finishLevel();
+    } else {
+      el.next.hidden = false;
+      el.next.focus({ preventScroll: true });
+    }
+  }
+
+  function finishLevel() {
+    const total = currentQuestions().length;
+    const score = state.score;
+    const best = Math.max(state.best[state.level] || 0, score);
+    state.best[state.level] = best;
+    saveBest();
+
+    el.resultTitle.textContent =
+      score === total ? "Sempurna! 🎉" : score >= Math.ceil(total * 0.6) ? "Bagus, terus latihan!" : "Ayo coba lagi!";
+
+    el.resultScore.textContent = `Skor akhir: ${score} dari ${total} soal benar.`;
+    el.resultNote.textContent = `${LEVEL_INFO[state.level].note} Skor terbaikmu di level ini: ${best}/${total}.`;
+    el.result.hidden = false;
+    el.nextLevel.hidden = state.level === 3;
+    el.retry.focus({ preventScroll: true });
+  }
+
+  function goNext() {
+    if (state.index < currentQuestions().length - 1) {
+      state.index += 1;
+      render();
+    }
+  }
+
+  function setLevel(level) {
+    if (!QUESTIONS[level]) return;
+    state.level = Number(level);
+    state.index = 0;
+    state.score = 0;
+    render();
+  }
+
+  function retryLevel() {
+    state.index = 0;
+    state.score = 0;
+    render();
+  }
+
+  /* ------------------------------------------------------------------ Events */
+
+  el.levelTabs.forEach((tab) => {
+    tab.addEventListener("click", () => setLevel(tab.dataset.level));
+  });
+
+  el.form.addEventListener("submit", checkAnswer);
+  el.next.addEventListener("click", goNext);
+  el.retry.addEventListener("click", retryLevel);
+  el.nextLevel.addEventListener("click", () => setLevel(Math.min(3, state.level + 1)));
+
+  el.hintBtn.addEventListener("click", () => {
+    el.hint.hidden = !el.hint.hidden;
+    el.hintBtn.textContent = el.hint.hidden ? "Petunjuk" : "Sembunyikan petunjuk";
+  });
+
+  /* ------------------------------------------------------------------ Menu aktif */
+
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+
+  const setActiveNav = (hash) => {
+    navLinks.forEach((link) => {
+      const on = link.getAttribute("href") === hash;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const spySections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => setActiveNav(link.getAttribute("href")));
+  });
+
+  if ("IntersectionObserver" in window && spySections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveNav(`#${visible.target.id}`);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.01, 0.2, 0.5, 1] },
+    );
+
+    spySections.forEach((section) => spy.observe(section));
+  }
+
+  render();
+})();
+</script>
+
+<div class="shape-modal" id="shapeInfoModal" hidden aria-hidden="true">
+  <div class="shape-modal-backdrop" data-close-shape></div>
+  <section class="shape-modal-panel" role="dialog" aria-modal="true" aria-labelledby="shapeInfoTitle">
+    <div class="shape-modal-head"><h3 id="shapeInfoTitle">Nama bangun datar</h3>
+      <button class="shape-modal-close" type="button" aria-label="Tutup" data-close-shape>&times;</button>
+    </div>
+    <p class="shape-modal-concept" id="shapeInfoConcept"></p>
+    <div class="shape-modal-section"><h4>Unsur-unsur</h4><ul id="shapeInfoElements"></ul></div>
+    <div class="shape-modal-section"><h4>Konsep dan sifat</h4><ul id="shapeInfoConcepts"></ul></div>
+    <div class="shape-modal-section"><h4>Rumus penting</h4>
+      <div class="shape-modal-formulas">
+        <div class="shape-modal-formula"><small>Keliling</small><strong id="shapeInfoPerimeter"></strong></div>
+        <div class="shape-modal-formula"><small>Luas</small><strong id="shapeInfoArea"></strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+ const data = {"Persegi": {"title": "Persegi", "concept": "Bangun datar segi empat yang keempat sisinya sama panjang dan keempat sudutnya siku-siku (90°).", "elements": ["4 sisi sama panjang (s)", "4 titik sudut", "4 sudut siku-siku (90°)", "2 diagonal sama panjang dan berpotongan tegak lurus di tengah"], "concepts": ["Sisi yang berhadapan sejajar.", "Diagonal sama panjang, saling membagi dua, dan tegak lurus.", "Memiliki 4 simetri lipat dan simetri putar tingkat 4."], "perimeter": "K = 4 × s", "area": "L = s × s = s²"}, "Persegi panjang": {"title": "Persegi panjang", "concept": "Bangun datar segi empat dengan dua pasang sisi berhadapan sama panjang dan sejajar, serta semua sudut 90°.", "elements": ["2 sisi panjang (p) dan 2 sisi lebar (l)", "4 titik sudut", "4 sudut siku-siku (90°)", "2 diagonal sama panjang dan saling membagi dua"], "concepts": ["Sisi berhadapan sama panjang dan sejajar.", "Diagonal sama panjang, tetapi umumnya tidak tegak lurus.", "Memiliki 2 simetri lipat dan simetri putar tingkat 2."], "perimeter": "K = 2 × (p + l)", "area": "L = p × l"}, "Segitiga": {"title": "Segitiga", "concept": "Bangun datar yang dibatasi tiga sisi garis lurus dan memiliki tiga titik sudut.", "elements": ["3 sisi: a, b, dan c", "3 titik sudut", "3 sudut dalam yang jumlahnya 180°", "Alas dan tinggi (t), yaitu garis tegak lurus alas"], "concepts": ["Jenis berdasarkan sisi: sama sisi, sama kaki, dan sembarang.", "Jenis berdasarkan sudut: lancip, siku-siku, dan tumpul.", "Tinggi harus tegak lurus terhadap alas yang dipilih."], "perimeter": "K = a + b + c", "area": "L = ½ × alas × tinggi"}, "Jajar genjang": {"title": "Jajar genjang", "concept": "Bangun datar segi empat yang memiliki dua pasang sisi berhadapan sejajar.", "elements": ["2 pasang sisi berhadapan sama panjang", "4 titik sudut", "2 pasang sisi sejajar", "Alas (a) dan tinggi (t) yang tegak lurus alas"], "concepts": ["Sudut yang berhadapan sama besar.", "Dua sudut berdekatan jumlahnya 180°.", "Diagonal saling membagi dua, tetapi umumnya tidak sama panjang dan tidak tegak lurus."], "perimeter": "K = 2 × (a + b)", "area": "L = alas × tinggi"}, "Trapesium": {"title": "Trapesium", "concept": "Bangun datar segi empat yang memiliki sepasang sisi berhadapan sejajar.", "elements": ["4 sisi dan 4 titik sudut", "Sepasang sisi sejajar (a dan b)", "Dua sisi lainnya disebut kaki trapesium", "Tinggi (t) adalah jarak tegak lurus antara sisi sejajar"], "concepts": ["Sisi sejajar disebut alas-alas trapesium.", "Jenisnya antara lain trapesium siku-siku, sama kaki, dan sembarang.", "Jumlah sudut dalam segi empat adalah 360°."], "perimeter": "K = a + b + c + d", "area": "L = ½ × (a + b) × t"}, "Belah ketupat": {"title": "Belah ketupat", "concept": "Bangun datar segi empat yang keempat sisinya sama panjang dan sisi berhadapan sejajar.", "elements": ["4 sisi sama panjang (s)", "4 titik sudut", "2 diagonal (d₁ dan d₂)", "Diagonal berpotongan tegak lurus dan saling membagi dua"], "concepts": ["Sudut yang berhadapan sama besar.", "Diagonal membagi sudut-sudutnya menjadi dua sama besar.", "Memiliki 2 simetri lipat dan simetri putar tingkat 2."], "perimeter": "K = 4 × s", "area": "L = ½ × d₁ × d₂"}, "Layang-layang": {"title": "Layang-layang", "concept": "Bangun datar segi empat dengan dua pasang sisi yang berdekatan sama panjang.", "elements": ["2 pasang sisi berdekatan sama panjang", "4 titik sudut", "2 diagonal (d₁ dan d₂)", "Diagonal saling berpotongan tegak lurus"], "concepts": ["Satu diagonal membagi dua sama panjang diagonal lainnya.", "Satu pasang sudut berhadapan sama besar.", "Memiliki 1 simetri lipat."], "perimeter": "K = 2 × (a + b)", "area": "L = ½ × d₁ × d₂"}};
+ const modal = document.getElementById('shapeInfoModal');
+ const byId = id => document.getElementById(id);
+ let lastTrigger = null;
+ const fill = (target, items) => target.replaceChildren(...items.map(text => {
+   const li = document.createElement('li'); li.textContent = text; return li;
+ }));
+ function openShape(key, trigger) {
+   const item = data[key]; if (!item) return;
+   lastTrigger = trigger;
+   byId('shapeInfoTitle').textContent = item.title;
+   byId('shapeInfoConcept').textContent = item.concept;
+   fill(byId('shapeInfoElements'), item.elements);
+   fill(byId('shapeInfoConcepts'), item.concepts);
+   byId('shapeInfoPerimeter').textContent = item.perimeter;
+   byId('shapeInfoArea').textContent = item.area;
+   modal.hidden = false; modal.setAttribute('aria-hidden','false');
+   document.body.style.overflow = 'hidden';
+   modal.querySelector('.shape-modal-close').focus();
+ }
+ function closeShape() {
+   modal.hidden = true; modal.setAttribute('aria-hidden','true');
+   document.body.style.overflow = '';
+   if (lastTrigger) lastTrigger.focus();
+ }
+ document.querySelectorAll('.shape-card[data-shape]').forEach(card => {
+   card.addEventListener('click', () => openShape(card.dataset.shape, card));
+   card.addEventListener('keydown', e => {
+     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShape(card.dataset.shape, card); }
+   });
+ });
+ modal.querySelectorAll('[data-close-shape]').forEach(el => el.addEventListener('click', closeShape));
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeShape(); });
+})();
+</script>
+
+</body>
+</html>
+
